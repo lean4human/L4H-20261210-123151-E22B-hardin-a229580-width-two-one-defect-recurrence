@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1,2\\}$ satisfying two conditions. Exactly one bond has equal entries at its two cells",
+      "id": "array-count-and-exact-defect",
+      "lean_fragment": "def hardinA229580Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 2 → Fin 3 =>\n    hardinA229580Defects hardinA229580Horizontal hardinA229580Antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ hardinA229580Normal A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds join $(i,0)$ to $(i,1)$ for $0\\le i<n$",
+      "id": "horizontal-bonds",
+      "lean_fragment": "def hardinA229580Horizontal : Finset (Fin 2 × Fin 2) :=\n  Finset.univ.image fun j : Fin 1 => (j.castSucc, j.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $(i,1)$ to $(i+1,0)$ for $0\\le i<n-1$.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "def hardinA229580Antidiagonal : Finset (Fin 2 × Fin 2) :=\n  Finset.univ.image fun j : Fin 1 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A colour may be absent. If colour $b$ occurs, every smaller colour must occur earlier in row-major order.",
+      "id": "row-major-colour-normalization",
+      "lean_fragment": "def hardinA229580Normal {n : ℕ} (A : Fin n × Fin 2 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 2) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 2, finProdFinEquiv j < finProdFinEquiv i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is an equality in $\\mathbb{Z}$.",
+      "id": "integer-subtraction",
+      "lean_fragment": "    (hardinA229580Count (n + 4) : ℤ) =\n      8 * (hardinA229580Count (n + 3) : ℤ) - 16 * (hardinA229580Count (n + 2) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the empirical recurrence\n$$\na(n)=8a(n-1)-16a(n-2)\n$$\nvalid for every integer $n\\ge 4$?",
+      "id": "universal-second-order-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229580Count (n + 4) : ℤ) =\n      8 * (hardinA229580Count (n + 3) : ℤ) - 16 * (hardinA229580Count (n + 2) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-593e0788aaa8eccdccb41444a998671e9dad70ca",
+  "reading": {
+    "en": {
+      "contribution": "The target states the second-order recurrence universally from height four for the literal finite array count.",
+      "credit": "R. H. Hardin is credited for OEIS A229580. The fixed TrureTuring declaration proves the registered recurrence.",
+      "motivation": "The OEIS entry records an empirical recurrence for normalized three-colour arrays with one defect as a width-two strip grows.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1,2\\}$ satisfying two conditions. Exactly one bond has equal entries at its two cells, and the colours that appear are introduced in the order $0,1,2$ when the array is read from left to right in each row and from top to bottom.\n\nThe bonds join $(i,0)$ to $(i,1)$ for $0\\le i<n$, and $(i,1)$ to $(i+1,0)$ for $0\\le i<n-1$.\n\nIs the empirical recurrence\n$$\na(n)=8a(n-1)-16a(n-2)\n$$\nvalid for every integer $n\\ge 4$?",
+      "title": "Hardin’s recurrence conjecture for width-two one-defect three-colourings (OEIS A229580)"
+    },
+    "zh": {
+      "contribution": "冻结目标直接计数符合条件的数组，并把二阶递推写成对每个至少四行的条带成立的等式。",
+      "credit": "OEIS A229580 的条目署名为 R. H. Hardin。TrureTuring 的固定 Lean 声明证明了登记的递推。",
+      "motivation": "OEIS A229580 记录了宽二条带中，恰有一条同色边的行优先规范三着色计数的经验递推。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足以下两个条件的 $n\\times 2$ 数组的个数。数组元素取自 $\\{0,1,2\\}$，恰有一条边连接两个颜色相同的格子。按从上到下逐行、每行从左到右的顺序读取数组时，出现的颜色按 $0,1,2$ 的顺序首次出现。\n\n边分为两类。每行的 $(i,0)$ 与 $(i,1)$ 相连，其中 $0\\le i<n$。每对相邻行的 $(i,1)$ 与 $(i+1,0)$ 相连，其中 $0\\le i<n-1$。\n\n对每个整数 $n\\ge 4$，经验递推式\n$$\na(n)=8a(n-1)-16a(n-2)\n$$\n是否成立？",
+      "title": "Hardin 的宽为 2 的单缺陷三着色递推猜想（OEIS A229580）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123151-E22B-hardin-a229580-width-two-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "At one row there is no antidiagonal. At height four the recurrence first uses the counts at heights three and two.",
+    "correspondence": {
+      "conclusion": "For every integer row count m ≥ 4, a(m) equals 8a(m−1) minus 16a(m−2) in ℤ.",
+      "correspondence": "The filter counts exactly the admissible arrays. Substituting m=n+4 aligns every term and the starting index with the frozen Lean target.",
+      "definitions": "The array type is Fin n × Fin 2 → Fin 3, the graph consists of the specified horizontal and antidiagonal bonds, and finProdFinEquiv specifies row-major order.",
+      "hypotheses": "Colour labels are 0, 1, 2 and some can be absent. An eligible array is normalized and has exactly one equal-endpoint bond.",
+      "reviewer": "site-review-I63sB0HXKMkv-T0T6TfXwAo0CA1-7HC6uHc5DQj_yBM",
+      "scope": "The submission covers the first empirical recurrence for column 2 of A229586. The other FORMULA lines and other widths are separate claims.",
+      "source_statement": "OEIS A229580 NAME defines the one-defect count, OFFSET starts it at one, and FORMULA line 1 asserts the empirical recurrence for n>3."
+    },
+    "dependencies": "The target imports Mathlib and defines the count in place. The cited TrureTuring theorem is a separately pinned proof of the positive proposition.",
+    "domains": "Heights in the source count begin at one. The recurrence quantifies natural offsets, uses Fin 2 columns and Fin 3 labels, and is an equality in ℤ.",
+    "nonvacuity": "A normalized array with the sole row (0,0) supplies a counted instance. The source also lists counts at every initial height needed for the recurrence.",
+    "preparer": "site-publication-593e0788aaa8eccdccb41444a998671e9dad70ca",
+    "reviewer": "site-review-I63sB0HXKMkv-T0T6TfXwAo0CA1-7HC6uHc5DQj_yBM",
+    "source_sha256": "18be92725b3c29cb601a807ee3185b5764cda39afe582e6b4ea1bef60e24415b",
+    "target_digest": "606bef773fa699926d35354504391edf9904f0f45e75465f8965e4d4d201be5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229580, NAME and OFFSET, and FORMULA (%F), first line, “Empirical: a(n) = 8*a(n-1) - 16*a(n-2) for n>3.”",
+    "path": "README.md",
+    "prior_credit": "OEIS credits R. H. Hardin for A229580. The TrureTuring team proved the recurrence for the literal normalized array count at the stated starting index in the cited Lean declaration.",
+    "revision": "593e0788aaa8eccdccb41444a998671e9dad70ca",
+    "sha256": "18be92725b3c29cb601a807ee3185b5764cda39afe582e6b4ea1bef60e24415b"
+  },
+  "source_digest": "18be92725b3c29cb601a807ee3185b5764cda39afe582e6b4ea1bef60e24415b",
+  "sources": {
+    "README.md": {
+      "sha256": "18be92725b3c29cb601a807ee3185b5764cda39afe582e6b4ea1bef60e24415b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The horizontal bond in a row of width two. -/\ndef hardinA229580Horizontal : Finset (Fin 2 × Fin 2) :=\n  Finset.univ.image fun j : Fin 1 => (j.castSucc, j.succ)\n\n/-- The bond from the right cell of one row to the left cell of the next row. -/\ndef hardinA229580Antidiagonal : Finset (Fin 2 × Fin 2) :=\n  Finset.univ.image fun j : Fin 1 => (j.succ, j.castSucc)\n\n/-- Count the bonds whose two cells have the same colour. -/\ndef hardinA229580BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : Fin k → Fin q) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\n/-- Add the cross-row bond count and the new row's horizontal bond count. -/\ndef hardinA229580TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    (Fin k → Fin q) → List (Fin k → Fin q) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    hardinA229580BondDefects V r t + hardinA229580BondDefects H t t +\n      hardinA229580TailDefects H V t ts\n\ndef hardinA229580Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (Fin k → Fin q) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229580BondDefects H r r + hardinA229580TailDefects H V r rs\n\n/-- Every smaller colour has already occurred at an earlier row-major position. -/\ndef hardinA229580Normal {n : ℕ} (A : Fin n × Fin 2 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 2) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 2, finProdFinEquiv j < finProdFinEquiv i ∧ A j = b\n\nprivate instance {n : ℕ} (A : Fin n × Fin 2 → Fin 3) :\n    Decidable (hardinA229580Normal A) := by\n  unfold hardinA229580Normal\n  infer_instance\n\n/-- The number of row-major normalized width-two arrays with one defect. -/\ndef hardinA229580Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 2 → Fin 3 =>\n    hardinA229580Defects hardinA229580Horizontal hardinA229580Antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ hardinA229580Normal A).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229580Count (n + 4) : ℤ) =\n      8 * (hardinA229580Count (n + 3) : ℤ) - 16 * (hardinA229580Count (n + 2) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "606bef773fa699926d35354504391edf9904f0f45e75465f8965e4d4d201be5c"
+  },
+  "target_id": "proposition"
+}

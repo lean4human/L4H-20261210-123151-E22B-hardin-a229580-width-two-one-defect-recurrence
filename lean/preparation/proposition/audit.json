@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS starts at one row. The total Lean definition at zero rows is outside every recurrence term.",
+      "clause": "array-count-and-exact-defect",
+      "conclusion": "The cardinality of this finite filter is the OEIS array count a(n).",
+      "definitions": "The function space Fin n × Fin 2 → Fin 3 gives every assignment of labels 0, 1 and 2 to the cells.",
+      "dependencies": "Finset.univ, List.ofFn and the bond filter enumerate the assignments and compute the exact defect budget.",
+      "hypotheses": "Count an array only when its defect count is exactly one and it satisfies row-major normalization.",
+      "nonvacuity": "A one-row array with both entries zero passes the filter and agrees with the first listed count of one.",
+      "quantifiers": "For each positive row count, the cardinality ranges over every array of the stated shape.",
+      "scope_and_credit": "The count is the width-two case in the NAME of the OEIS entry credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last rows both contribute their horizontal bond, with one such bond for a single row.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The within-row bond contributes one defect exactly when the two entries of that row agree.",
+      "definitions": "The sole j in Fin 1 gives castSucc j = 0 and succ j = 1, the two endpoints within a row.",
+      "dependencies": "The initial row and each appended row invoke hardinA229580BondDefects with the same row at both endpoints.",
+      "hypotheses": "The row index is in range and the width is exactly two throughout the strip.",
+      "nonvacuity": "The normalized one-row array with entries 0 and 0 exhibits a horizontal defect.",
+      "quantifiers": "Every row i in Fin n contributes one horizontal bond between its two columns.",
+      "scope_and_credit": "This specializes the horizontal connection in Hardin’s NAME and the pinned registration to width two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no cross-row bond for one row and no connection from the last row back to the first.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The defect count includes equality at the specified cross-row endpoints exactly once per row pair.",
+      "definitions": "The pair from Fin 1 is (1,0), joining the right cell of the earlier row to the left cell of the next.",
+      "dependencies": "hardinA229580TailDefects uses the antidiagonal with the preceding row and the newly appended row.",
+      "hypotheses": "Both rows must exist and be adjacent in the increasing row order of List.ofFn.",
+      "nonvacuity": "The normalized two-row array with rows (0,1) and (1,0) has its unique defect on the cross-row bond.",
+      "quantifiers": "Each consecutive pair of rows gives exactly one cross-row bond, indexed by 0 ≤ i < n−1.",
+      "scope_and_credit": "This is the antidiagonal bond in Hardin’s NAME as specified by the registration, with no vertical edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell is zero for positive height, and a larger colour can be absent without violating normalization.",
+      "clause": "row-major-colour-normalization",
+      "conclusion": "Among the labels that occur, the first occurrences are increasing, as required by the source.",
+      "definitions": "finProdFinEquiv ranks the pair by twice its row plus its column, putting each row in left-to-right order.",
+      "dependencies": "The array filter conjoins this predicate with the exact defect count, and the source example illustrates both.",
+      "hypotheses": "Only labels 0, 1 and 2 are in the palette, and the array need only use an initial segment of them.",
+      "nonvacuity": "The array containing only two zeros satisfies normalization even though labels 1 and 2 do not occur.",
+      "quantifiers": "At each position i and for every label b smaller than the entry at i, the definition asks for an earlier witness j.",
+      "scope_and_credit": "This formalizes Hardin’s row-major introduction order and matches the fixed upstream canonical predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first required index the source counts give 8 times 40 minus 16 times 6, which equals 224.",
+      "clause": "integer-subtraction",
+      "conclusion": "The formal equality uses signed integer subtraction, as expressed by the minus sign in the OEIS formula.",
+      "definitions": "Three natural cardinalities are embedded in ℤ before the products and the subtraction.",
+      "dependencies": "The integer casts and arithmetic are supplied by Mathlib in the frozen proposition.",
+      "hypotheses": "The terms being cast are the same normalized counts at current and preceding heights.",
+      "nonvacuity": "The integer equality is meaningful for actual positive counts read from the source at heights two through four.",
+      "quantifiers": "The casts occur in the recurrence equality for every value of the natural offset variable.",
+      "scope_and_credit": "Integer arithmetic records the meaning of Hardin’s empirical formula without a subtraction truncation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required equality is at m=4 and uses heights three and two. The displayed OEIS values fail it at m=3.",
+      "clause": "universal-second-order-recurrence",
+      "conclusion": "The positive proposition is the equality a(m)=8a(m−1)−16a(m−2), with the coefficients and lags as printed.",
+      "definitions": "The terms at offsets n+4, n+3 and n+2 are a(m), a(m−1) and a(m−2) for this same count.",
+      "dependencies": "The statement uses the finite array count and casts, with no assumption that a table of terms continues the recurrence.",
+      "hypotheses": "The published lower bound is n>3 in integer indexing, with width two and the defect and colour rules built into a.",
+      "nonvacuity": "The quantified domain contains m=4 and all larger integers. The first displayed instance agrees with the source values.",
+      "quantifiers": "Each integer m ≥ 4 has the unique form n+4 for n : ℕ, and the Lean statement covers every such n.",
+      "scope_and_credit": "Hardin’s OEIS entry gives the empirical statement. TrureTuring proves this direction for the registered count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c147ae3e63fdda402d4995d7c324e000057f0100b6cc30915189099fe1ed8d8b",
+  "repository": "lean4human/L4H-20261210-123151-E22B-hardin-a229580-width-two-one-defect-recurrence",
+  "reviewer_operation": "site-review-I63sB0HXKMkv-T0T6TfXwAo0CA1-7HC6uHc5DQj_yBM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the A229580 NAME, OFFSET and first FORMULA line: count all width-two arrays over the stated palette with the two specified bond types, exactly one monochromatic bond and the given row-major first-occurrence rule. The target states the same signed second-order equality for every integer height starting at four. Credits preserve the 2013 entry attribution and distinguish the later pinned proof. Other formula lines, other widths and the whole table are separate statements.",
+  "source_digest": "18be92725b3c29cb601a807ee3185b5764cda39afe582e6b4ea1bef60e24415b",
+  "target_id": "proposition"
+}
